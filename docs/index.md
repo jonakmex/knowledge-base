@@ -17,3 +17,4 @@ Referencia rápida de lo que hemos usado de verdad, no de toda la documentación
 | [Docker](docker/index.md) | Construir imágenes, correr contenedores, Dockerfile multi-stage |
 | [Kubernetes](kubernetes/index.md) | Desplegar por ambiente, inspeccionar, túneles, probes y recursos |
 | [Helm](helm/index.md) | Conceptos de chart y release, crear, validar y renderizar sin instalar |
+| [Ejemplos java-basic-api](ejemplos/index.md) | Archivos completos: manifiestos con kubectl y chart de Helm, lado a lado |

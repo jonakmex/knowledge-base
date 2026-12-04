@@ -1,0 +1,218 @@
+---
+title: kubectl vs Helm, lado a lado
+description: Los mismos objetos de java-basic-api con manifiestos planos y con plantillas de Helm
+tags: [kubernetes, helm, kubectl, comparacion, ejemplo]
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+La pestaña elegida se recuerda en toda la página. Ambos enfoques producen **los mismos objetos** (verificado comparando el YAML renderizado).
+
+## Deployment
+
+En Helm, nombre, imagen, réplicas, puertos, probes y resources salen de `values.yaml`.
+
+<Tabs groupId="enfoque">
+<TabItem value="kubectl" label="kubectl" default>
+
+```yaml title="k8s/app/deployment.yaml"
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-basic-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-basic-api
+  template:
+    metadata:
+      labels:
+        app: java-basic-api
+    spec:
+      containers:
+        - name: java-basic-api
+          image: java-basic-api:0.0.3
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: java-basic-api-config
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 2
+            timeoutSeconds: 3
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+```
+
+</TabItem>
+<TabItem value="helm" label="Helm">
+
+```yaml title="templates/deployment.yaml"
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: {{ .Release.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.targetPort }}
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-config
+          startupProbe:
+            httpGet:
+              path: {{ .Values.probes.startup.path }}
+              port: {{ .Values.service.targetPort }}
+            periodSeconds: {{ .Values.probes.startup.periodSeconds }}
+            timeoutSeconds: {{ .Values.probes.startup.timeoutSeconds }}
+            failureThreshold: {{ .Values.probes.startup.failureThreshold }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.probes.readiness.path }}
+              port: {{ .Values.service.targetPort }}
+            periodSeconds: {{ .Values.probes.readiness.periodSeconds }}
+            timeoutSeconds: {{ .Values.probes.readiness.timeoutSeconds }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.probes.liveness.path }}
+              port: {{ .Values.service.targetPort }}
+            periodSeconds: {{ .Values.probes.liveness.periodSeconds }}
+            timeoutSeconds: {{ .Values.probes.liveness.timeoutSeconds }}
+            failureThreshold: {{ .Values.probes.liveness.failureThreshold }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+```
+
+</TabItem>
+</Tabs>
+
+## Service
+
+Con Helm el nombre y el selector usan `.Release.Name`.
+
+<Tabs groupId="enfoque">
+<TabItem value="kubectl" label="kubectl" default>
+
+```yaml title="k8s/app/service.yaml"
+apiVersion: v1
+kind: Service
+metadata:
+  name: java-basic-api
+spec:
+  selector:
+    app: java-basic-api
+  ports:
+    - port: 80
+      targetPort: 8080
+```
+
+</TabItem>
+<TabItem value="helm" label="Helm">
+
+```yaml title="templates/service.yaml"
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  selector:
+    app: {{ .Release.Name }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}
+```
+
+</TabItem>
+</Tabs>
+
+## Configuración de un ambiente
+
+Con kubectl el ambiente es un archivo con Namespace y ConfigMap completos. Con Helm es solo la parte que cambia; el ConfigMap sale de una plantilla y el namespace de `--create-namespace`.
+
+<Tabs groupId="enfoque">
+<TabItem value="kubectl" label="kubectl" default>
+
+```yaml title="k8s/envs/dev.yaml"
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: java-basic-api-config
+  namespace: dev
+data:
+  APP_HOST: kube-dev
+  APP_NAME: kube.dev
+```
+
+</TabItem>
+<TabItem value="helm" label="Helm">
+
+```yaml title="values-dev.yaml"
+app:
+  host: kube-dev
+  name: kube.dev
+```
+
+</TabItem>
+</Tabs>
+
+## Cómo se aplica cada uno
+
+<Tabs groupId="enfoque">
+<TabItem value="kubectl" label="kubectl" default>
+
+```bash
+kubectl --context docker-desktop apply -f k8s/envs/dev.yaml
+kubectl --context docker-desktop apply -n dev -f k8s/app/
+```
+
+</TabItem>
+<TabItem value="helm" label="Helm">
+
+```bash
+helm upgrade --install java-basic-api helm/java-basic-api -f helm/java-basic-api/values-dev.yaml -n dev --create-namespace --kube-context docker-desktop --wait
+```
+
+</TabItem>
+</Tabs>

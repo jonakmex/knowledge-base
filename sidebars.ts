@@ -28,6 +28,12 @@ const sidebars: SidebarsConfig = {
       link: {type: 'doc', id: 'helm/index'},
       items: ['helm/comandos-base', 'helm/escribir-chart', 'helm/ambientes', 'helm/ciclo-de-vida', 'helm/helm-vs-kubectl'],
     },
+    {
+      type: 'category',
+      label: 'Ejemplos java-basic-api',
+      link: {type: 'doc', id: 'ejemplos/index'},
+      items: ['ejemplos/kubectl', 'ejemplos/helm-chart', 'ejemplos/comparacion'],
+    },
   ],
 };
 
