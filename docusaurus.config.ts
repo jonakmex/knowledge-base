@@ -53,7 +53,7 @@ const config: Config = {
       title: 'Cheatsheets',
       logo: {alt: 'Cheatsheets', src: 'img/logo.svg'},
       items: [
-        {type: 'docSidebar', sidebarId: 'cheatsheets', position: 'left', label: 'Docker'},
+        {type: 'docSidebar', sidebarId: 'cheatsheets', position: 'left', label: 'Cheatsheets'},
       ],
     },
     footer: {

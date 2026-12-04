@@ -9,6 +9,19 @@ const sidebars: SidebarsConfig = {
       link: {type: 'doc', id: 'docker/index'},
       items: ['docker/imagenes', 'docker/contenedores', 'docker/dockerfile'],
     },
+    {
+      type: 'category',
+      label: 'Kubernetes',
+      link: {type: 'doc', id: 'kubernetes/index'},
+      items: [
+        'kubernetes/contexto',
+        'kubernetes/desplegar',
+        'kubernetes/inspeccionar',
+        'kubernetes/red',
+        'kubernetes/probes-recursos',
+        'kubernetes/errores',
+      ],
+    },
   ],
 };
 

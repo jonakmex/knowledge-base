@@ -15,3 +15,4 @@ Referencia rápida de lo que hemos usado de verdad, no de toda la documentación
 | Tema | Contenido |
 |---|---|
 | [Docker](docker/index.md) | Construir imágenes, correr contenedores, Dockerfile multi-stage |
+| [Kubernetes](kubernetes/index.md) | Desplegar por ambiente, inspeccionar, túneles, probes y recursos |
