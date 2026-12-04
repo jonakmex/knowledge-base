@@ -22,6 +22,12 @@ const sidebars: SidebarsConfig = {
         'kubernetes/errores',
       ],
     },
+    {
+      type: 'category',
+      label: 'Helm',
+      link: {type: 'doc', id: 'helm/index'},
+      items: ['helm/comandos-base'],
+    },
   ],
 };
 
