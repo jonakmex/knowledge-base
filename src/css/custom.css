@@ -1,0 +1,43 @@
+:root {
+  --ifm-color-primary: #2563eb;
+  --ifm-color-primary-dark: #1d58d8;
+  --ifm-color-primary-darker: #1c53cc;
+  --ifm-color-primary-darkest: #1743a7;
+  --ifm-color-primary-light: #3b72ee;
+  --ifm-color-primary-lighter: #4a7bef;
+  --ifm-color-primary-lightest: #7099f3;
+  --ifm-code-font-size: 92%;
+  --ifm-font-family-base: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #60a5fa;
+  --ifm-color-primary-dark: #3b8ff9;
+  --ifm-color-primary-darker: #2a85f8;
+  --ifm-color-primary-darkest: #0b6ce3;
+  --ifm-color-primary-light: #85bbfb;
+  --ifm-color-primary-lighter: #96c4fc;
+  --ifm-color-primary-lightest: #bddaff;
+  --ifm-background-color: #0f1117;
+  --ifm-background-surface-color: #161a23;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* Cada comando es un H3: separarlos visualmente para escanear rápido */
+.markdown h3 {
+  margin-top: 2.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--ifm-toc-border-color);
+}
+.markdown h3:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* Bloques de código más compactos y con borde sutil */
+div[class*='codeBlockContainer'] {
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 10px;
+  box-shadow: none;
+}

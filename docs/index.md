@@ -1,0 +1,17 @@
+---
+slug: /
+title: Cheatsheets
+sidebar_position: 0
+---
+
+Referencia rápida de lo que hemos usado de verdad, no de toda la documentación oficial.
+
+- **Buscar:** `Ctrl/⌘ + K`, o la barra de arriba.
+- **Copiar:** pasa el cursor sobre cualquier bloque y pulsa el icono de copiar.
+- **Convención:** cada comando es una sección con su descripción corta, para que la búsqueda lo encuentre por lo que hace.
+
+## Temas
+
+| Tema | Contenido |
+|---|---|
+| [Docker](docker/) | Construir imágenes, correr contenedores, Dockerfile multi-stage |
