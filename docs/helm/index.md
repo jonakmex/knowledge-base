@@ -14,6 +14,7 @@ Helm es el gestor de paquetes de Kubernetes: toma plantillas YAML más un archiv
 | [Ciclo de vida](ciclo-de-vida.md) | list, status, upgrade, history, rollback y uninstall |
 | [Receta, cambiar un valor de configuración](receta-cambiar-config.md) | Editar values, upgrade, reiniciar pods y replicar a qa y prod |
 | [Receta, hacer rollback de un cambio](receta-rollback.md) | Volver a una revisión, reiniciar pods y dejar el archivo consistente |
+| [Receta, desinstalar un ambiente](receta-desinstalar.md) | Quitar la app o el ambiente completo y verificar la limpieza |
 | [Helm vs kubectl apply](helm-vs-kubectl.md) | Qué problemas resolvió y qué costo tiene |
 
 ## Conceptos
