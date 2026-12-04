@@ -4,16 +4,20 @@ description: Crear ambientes, aplicar manifiestos, configuración, reinicios y b
 tags: [kubernetes, apply, namespace, configmap, rollout, deploy]
 ---
 
-## Patrón: un manifiesto compartido, config por ambiente
+:::info java-basic-api ya se despliega con Helm
+Esta página cubre el modelo con `kubectl apply` (útil para manifiestos sueltos y para entender qué genera Helm). Para el despliegue del proyecto ver [Helm → Ambientes](../helm/ambientes.md) y [Helm → Ciclo de vida](../helm/ciclo-de-vida.md).
+:::
 
-- Los manifiestos que no cambian (Deployment, Service) viven en `k8s/app/` y **no llevan namespace**: se elige al aplicar con `-n`.
-- Lo que cambia por ambiente (Namespace + ConfigMap) vive en `k8s/envs/<ambiente>.yaml`.
+## Patrón con kubectl: manifiestos compartidos y config por ambiente
+
+- Los manifiestos que no cambian (Deployment, Service) **no llevan namespace**: se elige al aplicar con `-n`.
+- Lo que cambia por ambiente (Namespace + ConfigMap) vive en un archivo por ambiente.
 - El orden importa: primero el ambiente, luego la app.
 
 ### Crear un ambiente (namespace + ConfigMap)
 
 ```bash
-kubectl --context docker-desktop apply -f k8s/envs/dev.yaml
+kubectl --context docker-desktop apply -f envs/dev.yaml
 ```
 
 ### Desplegar la app en un ambiente
@@ -21,25 +25,7 @@ kubectl --context docker-desktop apply -f k8s/envs/dev.yaml
 El `-n` decide en qué namespace cae el Deployment y el Service.
 
 ```bash
-kubectl --context docker-desktop apply -n dev -f k8s/app/
-```
-
-### Hacer lo mismo en qa y prod
-
-```bash
-kubectl --context docker-desktop apply -f k8s/envs/qa.yaml
-```
-
-```bash
-kubectl --context docker-desktop apply -n qa -f k8s/app/
-```
-
-```bash
-kubectl --context docker-desktop apply -f k8s/envs/prod.yaml
-```
-
-```bash
-kubectl --context docker-desktop apply -n prod -f k8s/app/
+kubectl --context docker-desktop apply -n dev -f app/
 ```
 
 ### Esperar a que el despliegue esté listo
@@ -117,7 +103,7 @@ kubectl --context docker-desktop set env deploy/java-basic-api -n dev JAVA_TOOL_
 
 ### Borrar un ambiente completo
 
-Elimina todo lo que contiene el namespace: Deployment, pods, Service y ConfigMap.
+Elimina todo lo que contiene el namespace: Deployment, pods, Service y ConfigMap. Con releases de Helm, ver la diferencia con `helm uninstall` en [Ciclo de vida](../helm/ciclo-de-vida.md).
 
 ```bash
 kubectl --context docker-desktop delete namespace dev
