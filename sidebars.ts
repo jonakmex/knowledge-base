@@ -26,7 +26,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Helm',
       link: {type: 'doc', id: 'helm/index'},
-      items: ['helm/comandos-base'],
+      items: ['helm/comandos-base', 'helm/escribir-chart'],
     },
   ],
 };
