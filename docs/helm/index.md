@@ -8,6 +8,7 @@ Helm es el gestor de paquetes de Kubernetes: toma plantillas YAML más un archiv
 | Página | Para qué |
 |---|---|
 | [Comandos base](comandos-base.md) | `create`, `lint`, `template`, y qué hace cada uno |
+| [Anatomía de un chart](anatomia-chart.md) | Cada archivo con su responsabilidad y un ejemplo comentado |
 | [Escribir un chart](escribir-chart.md) | Pasar manifiestos a plantillas y verificar equivalencia |
 | [Ambientes](ambientes.md) | Un values por ambiente, install con `--create-namespace`, dry-run |
 | [Ciclo de vida](ciclo-de-vida.md) | list, status, upgrade, history, rollback y uninstall |

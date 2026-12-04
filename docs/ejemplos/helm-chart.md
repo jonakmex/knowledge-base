@@ -26,6 +26,8 @@ helm/java-basic-api/
 | `values-<ambiente>.yaml` | Solo lo que cambia en ese ambiente |
 | `templates/` | Manifiestos con huecos `{{ .Values... }}` que Helm rellena |
 
+Para entender la responsabilidad de cada archivo con ejemplos comentados, ver [Anatomía de un chart](../helm/anatomia-chart.md).
+
 ## Metadatos y valores
 
 ### Chart.yaml
