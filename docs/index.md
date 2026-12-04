@@ -14,4 +14,4 @@ Referencia rápida de lo que hemos usado de verdad, no de toda la documentación
 
 | Tema | Contenido |
 |---|---|
-| [Docker](docker/) | Construir imágenes, correr contenedores, Dockerfile multi-stage |
+| [Docker](docker/index.md) | Construir imágenes, correr contenedores, Dockerfile multi-stage |
