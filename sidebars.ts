@@ -26,7 +26,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Helm',
       link: {type: 'doc', id: 'helm/index'},
-      items: ['helm/comandos-base', 'helm/anatomia-chart', 'helm/escribir-chart', 'helm/ambientes', 'helm/ciclo-de-vida', 'helm/helm-vs-kubectl'],
+      items: ['helm/comandos-base', 'helm/anatomia-chart', 'helm/escribir-chart', 'helm/ambientes', 'helm/ciclo-de-vida', 'helm/receta-cambiar-config', 'helm/helm-vs-kubectl'],
     },
     {
       type: 'category',
