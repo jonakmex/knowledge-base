@@ -1,6 +1,6 @@
 ---
 title: Comandos base
-description: helm create, lint y template: crear y validar un chart sin tocar el cluster
+description: Crear, validar y renderizar un chart con helm create, lint y template, sin tocar el cluster
 tags: [helm, chart, template, lint, create]
 ---
 
