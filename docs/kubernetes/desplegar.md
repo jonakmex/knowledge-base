@@ -127,6 +127,6 @@ La imagen no se pierde al borrar: vive en el nodo, no en el namespace. Para recr
 
 ## Imagen local en docker-desktop
 
-El nodo tiene su **propio** almacén de imágenes y no ve las de `docker build`. Cómo copiarla está en [Docker → Imágenes](../docker/imagenes.md).
+El nodo tiene su **propio** almacén de imágenes y no ve las de `docker build`. Cómo copiarla está en [Docker → Imágenes](../docker/imagenes.mdx).
 
 Con una imagen local el Deployment necesita `imagePullPolicy: IfNotPresent` (o `Never`) y un tag fijo: con `:latest` Kubernetes intenta descargarla siempre.

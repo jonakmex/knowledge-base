@@ -1,0 +1,12 @@
+---
+title: Mapa de proceso
+description: Flujo de Docker de construir una imagen a correrla, con el comando de cada paso
+tags: [docker, mapa, proceso, flujo]
+---
+
+import ProcessMap from '@site/src/components/ProcessMap';
+import {dockerFlow} from '@site/src/data/flows/docker';
+
+Del código a un contenedor corriendo, y de ahí al cluster de Kubernetes.
+
+<ProcessMap flow={dockerFlow} />

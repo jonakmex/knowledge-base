@@ -7,7 +7,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Docker',
       link: {type: 'doc', id: 'docker/index'},
-      items: ['docker/imagenes', 'docker/contenedores', 'docker/dockerfile'],
+      items: ['docker/mapa', 'docker/imagenes', 'docker/contenedores', 'docker/dockerfile'],
     },
     {
       type: 'category',

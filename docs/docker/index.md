@@ -7,6 +7,7 @@ Comandos de Docker que hemos usado en `java-basic-api`. Los ejemplos usan la ima
 
 | Página | Para qué |
 |---|---|
-| [Imágenes](imagenes.md) | Construir, etiquetar y mover imágenes |
-| [Contenedores](contenedores.md) | Correr, ver logs y detener |
+| [Mapa de proceso](mapa.mdx) | El flujo completo en cuadros; clic para ver cada comando |
+| [Imágenes](imagenes.mdx) | Construir, etiquetar y mover imágenes |
+| [Contenedores](contenedores.mdx) | Correr, ver logs y detener |
 | [Dockerfile](dockerfile.md) | Patrones del Dockerfile del proyecto |

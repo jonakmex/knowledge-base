@@ -1,0 +1,69 @@
+.view {
+  margin-bottom: 1.5rem;
+}
+.title {
+  margin: 0 0 0.5rem;
+}
+.anatomy {
+  margin-top: -0.5rem;
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.anatomyTitle {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-700);
+  background: var(--ifm-color-emphasis-100);
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+.anatomy table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+}
+.anatomy th {
+  display: none;
+}
+.anatomy td {
+  border: 0;
+  border-top: 1px solid var(--ifm-toc-border-color);
+  vertical-align: top;
+  padding: 0.5rem 0.9rem;
+}
+.anatomy tr:first-child td {
+  border-top: 0;
+}
+.anatomy td:first-child {
+  width: 34%;
+  white-space: nowrap;
+}
+.anatomy tr {
+  background: transparent;
+}
+.variable td:first-child {
+  box-shadow: inset 3px 0 0 var(--ifm-color-primary);
+}
+.variable td:first-child code {
+  color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+}
+.legend {
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+  border-top: 1px solid var(--ifm-toc-border-color);
+}
+.swatch {
+  display: inline-block;
+  width: 3px;
+  height: 0.8rem;
+  margin-right: 0.3rem;
+  vertical-align: middle;
+  background: var(--ifm-color-primary);
+}

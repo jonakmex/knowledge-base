@@ -1,0 +1,87 @@
+.wrapper {
+  --pm-line: var(--ifm-color-emphasis-500);
+  margin: 1.25rem 0 2rem;
+}
+.scroll {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+.map {
+  position: relative;
+}
+.svg {
+  position: absolute;
+  inset: 0;
+}
+.edge {
+  fill: none;
+  stroke: var(--pm-line);
+  stroke-width: 1.6;
+}
+.arrowHead {
+  fill: var(--pm-line);
+}
+.edgeLabel {
+  font-size: 11px;
+  fill: var(--ifm-color-emphasis-700);
+  stroke: var(--ifm-background-color);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+.node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+  border: 1.5px solid var(--ifm-color-emphasis-400);
+  border-radius: 10px;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.node:hover,
+.node:focus-visible {
+  border-color: var(--ifm-color-primary);
+  outline: none;
+}
+.optional {
+  border-style: dashed;
+}
+.active {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ifm-color-primary) 25%, transparent);
+}
+.label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.short {
+  white-space: nowrap;
+  font-size: 0.72rem;
+  padding: 0.1rem 0.3rem;
+}
+.hint {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+.panel {
+  padding: 1rem 1.2rem 0.2rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+}
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+  font-size: 1.05rem;
+}
