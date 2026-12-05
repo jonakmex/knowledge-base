@@ -1,0 +1,34 @@
+---
+title: Mapa de proceso
+description: Flujos de Helm para crear un chart, instalar, cambiar configuración, hacer rollback y desinstalar
+tags: [helm, mapa, proceso, flujo]
+---
+
+import ProcessMap from '@site/src/components/ProcessMap';
+import {helmFlows} from '@site/src/data/flows/helm';
+
+Los flujos más comunes con `helm`. Haz clic en un paso para ver el comando y su desglose.
+
+## Crear, validar y renderizar un chart
+
+<ProcessMap flow={helmFlows['helm-chart']} />
+
+## Instalar un ambiente
+
+<ProcessMap flow={helmFlows['helm-instalar']} />
+
+## Cambiar la configuración de un ambiente
+
+<ProcessMap flow={helmFlows['helm-config']} />
+
+## Hacer rollback de un cambio
+
+<ProcessMap flow={helmFlows['helm-rollback']} />
+
+## Desinstalar un ambiente
+
+<ProcessMap flow={helmFlows['helm-desinstalar']} />
+
+## Ciclo de vida de un release
+
+<ProcessMap flow={helmFlows['helm-ciclo']} />

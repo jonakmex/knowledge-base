@@ -1,0 +1,45 @@
+---
+title: Comandos base
+description: Crear, validar y renderizar un chart con helm create, lint y template, sin tocar el cluster
+tags: [helm, chart, template, lint, create]
+---
+
+import CommandView from '@site/src/components/CommandView';
+
+Estos comandos trabajan **solo con archivos locales**: no necesitan cluster ni modifican nada. Son la forma segura de ver qué generaría Helm antes de instalar.
+
+### Ver la versión de Helm {/* #helm-version */}
+
+<CommandView id="helm-version" />
+
+### Crear el esqueleto de un chart {/* #helm-create */}
+
+<CommandView id="helm-create" />
+
+### Validar un chart {/* #helm-lint */}
+
+<CommandView id="helm-lint" />
+
+### Renderizar las plantillas sin instalar {/* #helm-template */}
+
+<CommandView id="helm-template" />
+
+### Renderizar con un valor sobreescrito {/* #helm-template-set */}
+
+<CommandView id="helm-template-set" />
+
+### Renderizar con un archivo de valores {/* #helm-template-values */}
+
+<CommandView id="helm-template-values" />
+
+### Renderizar un solo archivo del chart {/* #helm-template-show-only */}
+
+<CommandView id="helm-template-show-only" />
+
+### Comparar lo renderizado con un manifiesto existente {/* #helm-template-diff */}
+
+<CommandView id="helm-template-diff" />
+
+### Ver los releases instalados {/* #helm-list-all */}
+
+<CommandView id="helm-list-all" />

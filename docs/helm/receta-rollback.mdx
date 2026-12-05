@@ -4,51 +4,43 @@ description: Volver a una revisión anterior de un release de Helm, reiniciar lo
 tags: [helm, receta, rollback, history, configmap, rollout]
 ---
 
-Caso: se aplicó el cambio de [cambiar un valor de configuración](receta-cambiar-config.md) en dev y hay que revertirlo. Los ejemplos suponen que dev estaba en la revisión 5 antes del cambio (la 6 es la que se quiere deshacer).
+import CommandView from '@site/src/components/CommandView';
+
+Caso: se aplicó el cambio de [cambiar un valor de configuración](receta-cambiar-config.mdx) en dev y hay que revertirlo. Los ejemplos suponen que dev estaba en la revisión 5 antes del cambio (la 6 es la que se quiere deshacer).
 
 :::info Si aún no aplicaste el cambio
 No necesitas rollback: basta con deshacer la edición del archivo de values. El rollback es para cambios que ya están en el cluster.
 :::
 
-### 1. Ver el historial y elegir la revisión a la que volver
+### 1. Ver el historial y elegir la revisión a la que volver {/* #helm-history */}
 
 Busca la última revisión buena, normalmente la `superseded` anterior al cambio.
 
-```bash
-helm history java-basic-api -n dev --kube-context docker-desktop
-```
+<CommandView id="helm-history" hideDescription />
 
-### 2. Volver a esa revisión
+### 2. Volver a esa revisión {/* #helm-rollback-5 */}
 
 `--wait` espera a que los pods estén listos. El rollback **no borra** historial: crea una revisión nueva (la 7, "Rollback to 5") con el contenido de la elegida.
 
-```bash
-helm rollback java-basic-api 5 -n dev --kube-context docker-desktop --wait --timeout 90s
-```
+<CommandView id="helm-rollback-5" hideDescription />
 
-### 3. Reiniciar los pods
+### 3. Reiniciar los pods {/* #kubectl-rollout-restart */}
 
 El rollback restaura el ConfigMap, pero los pods siguen con el valor viejo de las variables hasta reiniciarse.
 
-```bash
-kubectl --context docker-desktop rollout restart deploy/java-basic-api -n dev
-```
+<CommandView id="kubectl-rollout-restart" hideDescription />
 
-```bash
-kubectl --context docker-desktop rollout status deploy/java-basic-api -n dev
-```
+<CommandView id="kubectl-rollout-status" hideDescription />
 
-### 4. Comprobar el resultado
+### 4. Comprobar el resultado {/* #curl-hello */}
 
 Con el túnel a dev abierto (ver [Red y túneles](../kubernetes/red.mdx)).
 
-```bash
-curl -s localhost:9081/hello
-```
+<CommandView id="curl-hello" hideDescription />
 
 Resultado esperado: `Hello from [kube-dev] [kube.dev]`.
 
-### 5. Dejar el archivo consistente con el cluster
+### 5. Dejar el archivo consistente con el cluster {/* #git-revert */}
 
 :::warning El rollback solo cambia el cluster
 Tu `values-dev.yaml` sigue diciendo `app.dev`. Si alguien corre `helm upgrade` después, el cambio se reaplica. Para revertir de forma definitiva, deshaz también el cambio en el archivo.
@@ -56,18 +48,16 @@ Tu `values-dev.yaml` sigue diciendo `app.dev`. Si alguien corre `helm upgrade` d
 
 Si el cambio ya estaba commiteado:
 
-```bash
-git revert <commit>
-```
+<CommandView id="git-revert" hideDescription />
 
 Si solo está editado sin commit:
 
-```bash
-git checkout -- helm/java-basic-api/values-dev.yaml
-```
+<a id="git-checkout-values"></a>
+
+<CommandView id="git-checkout-values" hideDescription />
 
 ## Notas
 
 - **Revertir un ambiente no afecta a los demás:** cada release tiene su propio historial. Si ya replicaste el cambio a qa o prod, haz el rollback en cada uno con su `-n`.
-- **Rollback de un upgrade fallido:** el procedimiento es el mismo; el pod viejo sigue sirviendo mientras tanto. Ver [Ciclo de vida](ciclo-de-vida.md).
-- **Si automatizas el reinicio** con el hash del ConfigMap (mejora opcional de la [otra receta](receta-cambiar-config.md)), el paso 3 deja de ser necesario.
+- **Rollback de un upgrade fallido:** el procedimiento es el mismo; el pod viejo sigue sirviendo mientras tanto. Ver [Ciclo de vida](ciclo-de-vida.mdx).
+- **Si automatizas el reinicio** con el hash del ConfigMap (mejora opcional de la [otra receta](receta-cambiar-config.mdx)), el paso 3 deja de ser necesario.

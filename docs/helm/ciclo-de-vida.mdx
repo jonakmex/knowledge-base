@@ -1,0 +1,65 @@
+---
+title: Ciclo de vida
+description: Listar, inspeccionar, actualizar, revertir y desinstalar releases con Helm
+tags: [helm, release, upgrade, rollback, history, uninstall, status]
+---
+
+import CommandView from '@site/src/components/CommandView';
+
+Cada `install` o `upgrade` crea una **revisión** numerada. Los ejemplos usan el release `java-basic-api` en el namespace `dev`.
+
+### Listar los releases de todos los namespaces {/* #helm-list-all */}
+
+La columna `APP VERSION` sale de `Chart.yaml`, no del tag de la imagen: un `--set image.tag=...` **no** la cambia.
+
+<CommandView id="helm-list-all" hideDescription />
+
+### Ver el estado de un release {/* #helm-status */}
+
+<CommandView id="helm-status" />
+
+### Ver los valores con los que se instaló {/* #helm-get-values */}
+
+<CommandView id="helm-get-values" />
+
+### Actualizar la imagen de un release {/* #helm-upgrade-image */}
+
+<CommandView id="helm-upgrade-image" />
+
+### Ver el historial de revisiones {/* #helm-history */}
+
+<CommandView id="helm-history" />
+
+### Volver a una revisión anterior {/* #helm-rollback */}
+
+<CommandView id="helm-rollback" />
+
+### Volver a los valores base de un ambiente {/* #helm-upgrade-base */}
+
+<CommandView id="helm-upgrade-base" />
+
+### Desinstalar un release {/* #helm-uninstall */}
+
+Borra los objetos del chart (Deployment, Service, ConfigMap) pero **no el namespace**, porque lo creó `--create-namespace`, no el chart. Si quieres borrarlo también, hazlo aparte.
+
+<CommandView id="helm-uninstall" hideDescription />
+
+<CommandView id="kubectl-delete-namespace" hideDescription />
+
+## Qué pasa cuando un upgrade falla
+
+Probado con `--set image.tag=0.0.99` (tag que no existe):
+
+- El upgrade termina con `UPGRADE FAILED` al agotar `--timeout`, y la revisión queda `failed`.
+- El pod viejo **sigue sirviendo** (rolling update): el pod nuevo queda en `ImagePullBackOff` y no recibe tráfico.
+- `helm rollback` a la última revisión buena lo arregla.
+- Mientras el pod roto termina de eliminarse, `kubectl get pods -o jsonpath` puede mostrar ambas imágenes a la vez.
+
+## Helm uninstall vs kubectl delete namespace
+
+| | `helm uninstall` | `kubectl delete namespace` |
+|---|---|---|
+| Qué borra | Solo los objetos del release | Todo lo del namespace, venga de donde venga |
+| Namespace | Queda `Active` | Se elimina |
+| Historial de revisiones | Se elimina con el release | Se elimina junto con los secretos del release |
+| Cuándo usarlo | Quitar la app y conservar el ambiente | Desmontar el ambiente completo |

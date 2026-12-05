@@ -1,0 +1,53 @@
+---
+title: Ambientes
+description: Un values por ambiente, instalación con create-namespace y validación con dry-run
+tags: [helm, values, ambientes, namespace, dry-run, install]
+---
+
+import CommandView from '@site/src/components/CommandView';
+
+Un solo chart y un archivo de valores pequeño por ambiente, en lugar de copiar manifiestos completos.
+
+### Archivo de valores por ambiente
+
+Solo lleva lo que cambia. Todo lo demás sale de `values.yaml`.
+
+```yaml
+# values-dev.yaml
+app:
+  host: kube-dev
+  name: kube.dev
+```
+
+### Renderizar un ambiente {/* #helm-template-env */}
+
+<CommandView id="helm-template-env" />
+
+### Validar contra el cluster sin instalar {/* #helm-install-dry-run */}
+
+<CommandView id="helm-install-dry-run" />
+
+### Instalar un ambiente creando el namespace {/* #helm-install */}
+
+<CommandView id="helm-install" />
+
+### Instalar o actualizar con el mismo comando {/* #helm-upgrade-install */}
+
+<CommandView id="helm-upgrade-install" />
+
+### Verificar que un ambiente equivale al ConfigMap original
+
+Al migrar desde `k8s/envs/`, compara el ConfigMap renderizado con el original como YAML.
+
+```bash
+python3 - <<'PY'
+import subprocess, yaml
+for e in ["dev", "qa", "prod"]:
+    r = yaml.safe_load(subprocess.check_output(
+        ["helm", "template", "java-basic-api", "helm/java-basic-api", "-s", "templates/configmap.yaml",
+         "-f", f"helm/java-basic-api/values-{e}.yaml"]))
+    o = [d for d in yaml.safe_load_all(open(f"k8s/envs/{e}.yaml")) if d["kind"] == "ConfigMap"][0]
+    o["metadata"].pop("namespace")
+    print(e, "IGUAL" if r == o else "DIFERENTE")
+PY
+```

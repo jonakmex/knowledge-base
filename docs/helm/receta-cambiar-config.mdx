@@ -4,6 +4,8 @@ description: Cambiar un valor de ConfigMap en dev, aplicarlo con Helm, reiniciar
 tags: [helm, receta, configmap, values, upgrade, rollout, ambientes]
 ---
 
+import CommandView from '@site/src/components/CommandView';
+
 Caso: `APP_NAME` de dev pasa de `kube.dev` a `app.dev`. Se prueba primero en dev y luego se replica a los ambientes superiores.
 
 :::warning Un upgrade no reinicia los pods
@@ -18,39 +20,29 @@ app:
   name: app.dev
 ```
 
-### 2. Ver qué cambiará, sin aplicar
+### 2. Ver qué cambiará, sin aplicar {/* #helm-upgrade-dry-run-grep */}
 
 `--dry-run=server` valida contra el cluster; el `grep` deja solo el ConfigMap, donde debe aparecer el valor nuevo.
 
-```bash
-helm upgrade java-basic-api helm/java-basic-api -f helm/java-basic-api/values-dev.yaml -n dev --kube-context docker-desktop --dry-run=server | grep -A4 "kind: ConfigMap"
-```
+<CommandView id="helm-upgrade-dry-run-grep" hideDescription />
 
-### 3. Aplicar el cambio
+### 3. Aplicar el cambio {/* #helm-upgrade-install */}
 
 Crea una revisión nueva del release (visible en `helm history`).
 
-```bash
-helm upgrade --install java-basic-api helm/java-basic-api -f helm/java-basic-api/values-dev.yaml -n dev --create-namespace --kube-context docker-desktop --wait
-```
+<CommandView id="helm-upgrade-install" hideDescription />
 
-### 4. Reiniciar los pods para que lean el valor nuevo
+### 4. Reiniciar los pods para que lean el valor nuevo {/* #kubectl-rollout-restart */}
 
-```bash
-kubectl --context docker-desktop rollout restart deploy/java-basic-api -n dev
-```
+<CommandView id="kubectl-rollout-restart" hideDescription />
 
-```bash
-kubectl --context docker-desktop rollout status deploy/java-basic-api -n dev
-```
+<CommandView id="kubectl-rollout-status" hideDescription />
 
-### 5. Comprobar el resultado
+### 5. Comprobar el resultado {/* #curl-hello */}
 
 Con el túnel a dev abierto (ver [Red y túneles](../kubernetes/red.mdx)), la respuesta debe mostrar el valor nuevo.
 
-```bash
-curl -s localhost:9081/hello
-```
+<CommandView id="curl-hello" hideDescription />
 
 Resultado esperado: `Hello from [kube-dev] [app.dev]`.
 
@@ -60,7 +52,7 @@ Con dev validado, se hace el commit y se repiten los pasos 1 a 5 cambiando el ar
 
 ## Notas
 
-- **Rollback:** `helm rollback` también restaura el ConfigMap anterior, pero igual hay que reiniciar los pods (paso 4). Ver [Ciclo de vida](ciclo-de-vida.md).
+- **Rollback:** `helm rollback` también restaura el ConfigMap anterior, pero igual hay que reiniciar los pods (paso 4). Ver [Ciclo de vida](ciclo-de-vida.mdx).
 - **Un ambiente a la vez:** cada `values-<ambiente>.yaml` es independiente. Cambiar dev no toca qa ni prod.
 
 ## Mejora opcional: reinicio automático

@@ -113,7 +113,7 @@ app:
 
 ### templates/deployment.yaml
 
-`.Release.Name` da el nombre a todos los objetos; `toYaml | nindent 12` inserta el bloque de `resources` completo. Ver [Escribir un chart](../helm/escribir-chart.md).
+`.Release.Name` da el nombre a todos los objetos; `toYaml | nindent 12` inserta el bloque de `resources` completo. Ver [Escribir un chart](../helm/escribir-chart.mdx).
 
 ```yaml title="helm/java-basic-api/templates/deployment.yaml"
 apiVersion: apps/v1
@@ -207,4 +207,4 @@ helm upgrade --install java-basic-api helm/java-basic-api -f helm/java-basic-api
 3. Revisa que `app.*` y el ConfigMap reflejen las variables que lee tu app.
 4. Valida con `helm lint` y `helm template` antes de instalar.
 
-Más sobre los pasos: [Ambientes](../helm/ambientes.md) y [Ciclo de vida](../helm/ciclo-de-vida.md).
+Más sobre los pasos: [Ambientes](../helm/ambientes.mdx) y [Ciclo de vida](../helm/ciclo-de-vida.mdx).

@@ -4,6 +4,8 @@ description: Qué problemas de los manifiestos sueltos resolvió Helm en java-ba
 tags: [helm, kubectl, comparacion, migracion]
 ---
 
+import CommandView from '@site/src/components/CommandView';
+
 Comparación basada en la migración de `java-basic-api`, que primero se desplegó con manifiestos en `k8s/` y `kubectl apply`.
 
 | Problema con `kubectl apply` | Con Helm |
@@ -19,13 +21,11 @@ Comparación basada en la migración de `java-basic-api`, que primero se despleg
 
 El modelo de Kubernetes es el mismo (Pods, Services, probes, resources). Helm genera y gestiona los manifiestos; para entender un fallo siguen sirviendo `describe`, `logs` y `get`.
 
-### Ver exactamente qué va a aplicar Helm
+### Ver exactamente qué va a aplicar Helm {/* #helm-template-env */}
 
 Cuando algo no cuadra, renderiza y lee el YAML final antes de instalar.
 
-```bash
-helm template java-basic-api helm/java-basic-api -f helm/java-basic-api/values-dev.yaml
-```
+<CommandView id="helm-template-env" hideDescription />
 
 ### Costos de usar Helm
 

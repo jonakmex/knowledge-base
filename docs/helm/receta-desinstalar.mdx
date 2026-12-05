@@ -4,6 +4,8 @@ description: Quitar una app desplegada con Helm de un ambiente, con o sin borrar
 tags: [helm, receta, uninstall, namespace, limpieza, undeploy]
 ---
 
+import CommandView from '@site/src/components/CommandView';
+
 Caso: quitar `java-basic-api` del ambiente dev. Hay dos niveles de limpieza.
 
 | | Solo la app | Ambiente completo |
@@ -15,31 +17,25 @@ Caso: quitar `java-basic-api` del ambiente dev. Hay dos niveles de limpieza.
 
 ## Opción A: desinstalar solo la app
 
-### 1. Desinstalar el release
+### 1. Desinstalar el release {/* #helm-uninstall */}
 
 Los objetos desaparecen; el namespace `dev` se conserva porque lo creó `--create-namespace`, no el chart.
 
-```bash
-helm uninstall java-basic-api -n dev --kube-context docker-desktop
-```
+<CommandView id="helm-uninstall" hideDescription />
 
 ## Opción B: desmontar el ambiente completo
 
-### 1. Desinstalar el release
+### 1. Desinstalar el release {/* #helm-uninstall-2 */}
 
-```bash
-helm uninstall java-basic-api -n dev --kube-context docker-desktop
-```
+<CommandView id="helm-uninstall" hideDescription />
 
-### 2. Borrar el namespace
+### 2. Borrar el namespace {/* #kubectl-delete-namespace */}
 
 :::warning Borra todo el namespace
 Elimina cualquier objeto que haya dentro, aunque no venga de este chart.
 :::
 
-```bash
-kubectl --context docker-desktop delete namespace dev
-```
+<CommandView id="kubectl-delete-namespace" hideDescription />
 
 :::info El orden no es obligatorio
 Helm guarda el release en Secrets dentro del namespace, así que borrarlo primero también elimina el historial. Hacer `uninstall` antes es más limpio: los objetos se quitan por el camino normal del release.
@@ -47,43 +43,31 @@ Helm guarda el release en Secrets dentro del namespace, así que borrarlo primer
 
 ## Verificar que quedó limpio
 
-### Ver que no quedan releases
+### Ver que no quedan releases {/* #helm-list-ns */}
 
-```bash
-helm list -n dev --kube-context docker-desktop
-```
+<CommandView id="helm-list-ns" />
 
-### Ver que no quedan objetos
+### Ver que no quedan objetos {/* #kubectl-get-all-cm */}
 
-Con la opción A debe salir vacío (salvo el ConfigMap `kube-root-ca.crt`, que Kubernetes crea en cada namespace).
+<CommandView id="kubectl-get-all-cm" />
 
-```bash
-kubectl --context docker-desktop get all,cm -n dev
-```
-
-### Ver que el namespace ya no existe (opción B)
+### Ver que el namespace ya no existe (opción B) {/* #kubectl-get-namespace */}
 
 Debe responder `NotFound`.
 
-```bash
-kubectl --context docker-desktop get namespace dev
-```
+<CommandView id="kubectl-get-namespace" hideDescription />
 
 ## Lo que no se borra
 
 - **La imagen** `java-basic-api:0.0.3` sigue en el nodo, porque vive ahí y no en el namespace.
 - **Los túneles `port-forward`** al ambiente pueden quedar como procesos colgados. Ciérralo por puerto:
 
-```bash
-kill $(lsof -t -nP -iTCP:9081 -sTCP:LISTEN)
-```
+<CommandView id="kill-tunnel" hideDescription />
 
 ## Volver a desplegar
 
 El mismo comando que crea el ambiente lo recrea, tanto si queda el namespace como si no.
 
-```bash
-helm upgrade --install java-basic-api helm/java-basic-api -f helm/java-basic-api/values-dev.yaml -n dev --create-namespace --kube-context docker-desktop --wait
-```
+<CommandView id="helm-upgrade-install" hideDescription />
 
-Ver también [Ciclo de vida](ciclo-de-vida.md) y [Ambientes](ambientes.md).
+Ver también [Ciclo de vida](ciclo-de-vida.mdx) y [Ambientes](ambientes.mdx).

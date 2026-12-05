@@ -133,4 +133,4 @@ kubectl --context docker-desktop apply -n dev -f k8s/app/
 - El tag de la imagen está escrito en el YAML.
 - No hay historial de versiones ni rollback del conjunto.
 
-Ver [Helm vs kubectl apply](../helm/helm-vs-kubectl.md) y el [mismo ejemplo con Helm](helm-chart.md).
+Ver [Helm vs kubectl apply](../helm/helm-vs-kubectl.mdx) y el [mismo ejemplo con Helm](helm-chart.md).

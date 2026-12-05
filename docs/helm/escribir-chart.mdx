@@ -4,6 +4,8 @@ description: Convertir manifiestos de Kubernetes en plantillas de Helm y verific
 tags: [helm, chart, values, templates, migracion]
 ---
 
+import CommandView from '@site/src/components/CommandView';
+
 Pasos que seguimos para pasar `k8s/app/*.yaml` a un chart sin cambiar el resultado.
 
 ### Plantilla mínima de Chart.yaml
@@ -77,8 +79,6 @@ for f in ["deployment", "service"]:
 PY
 ```
 
-### Probar que un valor se aplica
+### Probar que un valor se aplica {/* #helm-template-grep */}
 
-```bash
-helm template java-basic-api helm/java-basic-api --set replicaCount=3,image.tag=0.0.4 | grep -E "replicas|image:"
-```
+<CommandView id="helm-template-grep" />
