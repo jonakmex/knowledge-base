@@ -85,3 +85,43 @@
   margin-bottom: 0.25rem;
   font-size: 1.05rem;
 }
+
+.sub {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--ifm-color-emphasis-700);
+}
+.docker {
+  border-left: 4px solid #2496ed;
+}
+.kubernetes {
+  border-left: 4px solid #2dd4bf;
+}
+.helm {
+  border-left: 4px solid #a78bfa;
+}
+.legend {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0;
+}
+.chip {
+  padding: 0.1rem 0.55rem;
+  font-size: 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+}
+.chip.docker {
+  border-left-color: #2496ed;
+}
+.chip.kubernetes {
+  border-left-color: #2dd4bf;
+}
+.chip.helm {
+  border-left-color: #a78bfa;
+}
+.chip.docker,
+.chip.kubernetes,
+.chip.helm {
+  border-left-width: 4px;
+}

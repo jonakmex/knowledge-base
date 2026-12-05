@@ -14,6 +14,7 @@ Referencia rápida de lo que hemos usado de verdad, no de toda la documentación
 
 | Tema | Contenido |
 |---|---|
+| [Mapa general](mapa-general.mdx) | De punta a punta: código → imagen → cluster → operación |
 | [Docker](docker/index.md) | Construir imágenes, correr contenedores, Dockerfile multi-stage |
 | [Kubernetes](kubernetes/index.mdx) | Desplegar por ambiente, inspeccionar, túneles, probes y recursos |
 | [Helm](helm/index.md) | Conceptos de chart y release, crear, validar y renderizar sin instalar |

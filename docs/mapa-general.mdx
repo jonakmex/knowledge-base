@@ -1,0 +1,22 @@
+---
+title: Mapa general
+description: De punta a punta, del código a la app corriendo en el cluster y su operación, con Docker, Helm y Kubernetes
+tags: [mapa, general, docker, helm, kubernetes, proceso, flujo]
+---
+
+import ProcessMap from '@site/src/components/ProcessMap';
+import {generalFlows} from '@site/src/data/flows/general';
+
+Cómo encajan las tres herramientas, del código a la app corriendo y a su operación. El color de cada cuadro indica la herramienta. Cada fase enlaza al mapa detallado.
+
+## Qué hace cada herramienta
+
+<ProcessMap flow={generalFlows.herramientas} />
+
+## Del código al cluster
+
+<ProcessMap flow={generalFlows.codigoACluster} />
+
+## Después de desplegar: operar
+
+<ProcessMap flow={generalFlows.operar} />

@@ -1,8 +1,9 @@
 import React, {useState} from 'react';
 import Link from '@docusaurus/Link';
 import {getCommand} from '@site/src/data/commands';
-import type {Flow, FlowNode} from '@site/src/data/types';
+import type {Flow, FlowNode, Tool} from '@site/src/data/types';
 import CommandView from '../CommandView';
+import {inline} from '../inline';
 import styles from './styles.module.css';
 
 const W = 136;
@@ -10,6 +11,8 @@ const H = 76;
 const GX = 52;
 const GY = 56;
 const PAD = 10;
+
+const TOOL_LABEL: Record<Tool, string> = {docker: 'Docker', kubernetes: 'Kubernetes', helm: 'Helm'};
 
 const pos = (n: FlowNode) => ({x: PAD + n.col * (W + GX), y: PAD + n.row * (H + GY)});
 
@@ -39,6 +42,7 @@ export default function ProcessMap({flow}: {flow: Flow}): React.JSX.Element {
   const height = PAD * 2 + flow.rows * H + (flow.rows - 1) * GY;
   const byId = Object.fromEntries(flow.nodes.map((n) => [n.id, n]));
   const current = flow.nodes.find((n) => n.id === selected);
+  const tools = Array.from(new Set(flow.nodes.map((n) => n.tool).filter(Boolean))) as Tool[];
 
   return (
     <div className={styles.wrapper}>
@@ -66,8 +70,13 @@ export default function ProcessMap({flow}: {flow: Flow}): React.JSX.Element {
           </svg>
           {flow.nodes.map((n) => {
             const p = pos(n);
-            const cmd = getCommand(n.cmd);
-            const cls = [styles.node, n.optional ? styles.optional : '', selected === n.id ? styles.active : '']
+            const cmd = n.cmd ? getCommand(n.cmd) : undefined;
+            const cls = [
+              styles.node,
+              n.optional ? styles.optional : '',
+              n.tool ? styles[n.tool] : '',
+              selected === n.id ? styles.active : '',
+            ]
               .filter(Boolean)
               .join(' ');
             return (
@@ -79,22 +88,43 @@ export default function ProcessMap({flow}: {flow: Flow}): React.JSX.Element {
                 aria-pressed={selected === n.id}
                 onClick={() => setSelected(selected === n.id ? null : n.id)}>
                 <span className={styles.label}>{n.label}</span>
-                <code className={styles.short}>{cmd.short}</code>
+                {cmd ? <code className={styles.short}>{cmd.short}</code> : <span className={styles.sub}>{n.sub}</span>}
               </button>
             );
           })}
         </div>
       </div>
+      {tools.length > 0 && (
+        <p className={styles.legend}>
+          {tools.map((t) => (
+            <span key={t} className={`${styles.chip} ${styles[t]}`}>
+              {TOOL_LABEL[t]}
+            </span>
+          ))}
+        </p>
+      )}
       <p className={styles.hint}>
-        Haz clic en un paso para ver el comando completo y su desglose. Los cuadros punteados son pasos opcionales.
+        Haz clic en un paso para ver el detalle. Los cuadros punteados son pasos opcionales.
       </p>
       {current && (
         <div className={styles.panel}>
-          <div className={styles.panelHeader}>
-            <code>{getCommand(current.cmd).short}</code>
-            <Link to={getCommand(current.cmd).page}>Ver en la página →</Link>
-          </div>
-          <CommandView id={current.cmd} showTitle />
+          {current.cmd ? (
+            <>
+              <div className={styles.panelHeader}>
+                <code>{getCommand(current.cmd).short}</code>
+                <Link to={getCommand(current.cmd).page}>Ver en la página →</Link>
+              </div>
+              <CommandView id={current.cmd} showTitle />
+            </>
+          ) : (
+            <>
+              <div className={styles.panelHeader}>
+                <strong>{current.label}</strong>
+                {current.to && <Link to={current.to}>Ver el mapa detallado →</Link>}
+              </div>
+              <p>{inline(current.summary ?? '')}</p>
+            </>
+          )}
         </div>
       )}
     </div>

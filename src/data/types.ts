@@ -21,10 +21,19 @@ export type Cmd = {
   page: string;
 };
 
+export type Tool = 'docker' | 'kubernetes' | 'helm';
+
 export type FlowNode = {
   id: string;
-  cmd: string;
+  /** Comando que se muestra al hacer clic. Si falta, el nodo es una fase con `to` */
+  cmd?: string;
   label: string;
+  /** Texto del cuadro cuando no hay comando */
+  sub?: string;
+  /** Fase: página o ancla del mapa detallado */
+  to?: string;
+  summary?: string;
+  tool?: Tool;
   col: number;
   row: number;
   optional?: boolean;
