@@ -21,7 +21,7 @@ k8s/
 
 ### Deployment
 
-Imagen local con `IfNotPresent`, config por `envFrom`, las tres probes y resources. Detalle de cada pieza en [Probes y recursos](../kubernetes/probes-recursos.md).
+Imagen local con `IfNotPresent`, config por `envFrom`, las tres probes y resources. Detalle de cada pieza en [Probes y recursos](../kubernetes/probes-recursos.mdx).
 
 ```yaml title="k8s/app/deployment.yaml"
 apiVersion: apps/v1

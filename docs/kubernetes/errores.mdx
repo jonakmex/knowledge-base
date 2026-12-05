@@ -4,6 +4,8 @@ description: Estados de pod comunes, su causa habitual y dónde mirar
 tags: [kubernetes, troubleshooting, ImagePullBackOff, CrashLoopBackOff, Pending]
 ---
 
+import CommandView from '@site/src/components/CommandView';
+
 | Estado | Causa habitual | Dónde mirar |
 |---|---|---|
 | `ImagePullBackOff` / `ErrImagePull` | La imagen no existe en el nodo ni en el registry, o el tag está mal | `kubectl describe pod` → Events |
@@ -13,8 +15,6 @@ tags: [kubernetes, troubleshooting, ImagePullBackOff, CrashLoopBackOff, Pending]
 | Service sin respuesta | Los `labels` y el `selector` no coinciden | `kubectl get endpoints <svc>`: vacío = no hay pods elegidos |
 | `/hello` no responde desde tu máquina | El túnel `port-forward` no está abierto | `pgrep -fl 'port-forward'` |
 
-### Comprobar los endpoints de un Service
+### Comprobar los endpoints de un Service {/* #kubectl-get-endpoints */}
 
-```bash
-kubectl --context docker-desktop get endpoints java-basic-api -n dev
-```
+<CommandView id="kubectl-get-endpoints" />

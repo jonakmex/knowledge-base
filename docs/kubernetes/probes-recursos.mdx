@@ -4,6 +4,8 @@ description: startupProbe, readinessProbe, livenessProbe, requests y limits en e
 tags: [kubernetes, probes, liveness, readiness, startup, resources, oom]
 ---
 
+import CommandView from '@site/src/components/CommandView';
+
 Van dentro del contenedor del Deployment.
 
 | Pieza | Qué hace si falla / se excede |
@@ -60,10 +62,8 @@ resources:
 - `timeoutSeconds` de 1s (el default) es justo para una JVM recién arrancada con poca CPU: sube a 3.
 - Con `-XX:MaxRAMPercentage=75` el heap llega al 75% del límite de memoria. Deja margen (metaspace, hilos, buffers) o el pod muere por `OOMKilled`.
 
-### Ver por qué falló una probe
+### Ver por qué falló una probe {/* #kubectl-describe-pod */}
 
 Sección **Events** del describe.
 
-```bash
-kubectl --context docker-desktop describe pod <pod> -n dev
-```
+<CommandView id="kubectl-describe-pod" hideDescription />

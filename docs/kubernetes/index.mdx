@@ -3,16 +3,18 @@ title: Kubernetes
 sidebar_position: 2
 ---
 
+import CommandView from '@site/src/components/CommandView';
+
 Comandos y conceptos de Kubernetes que hemos usado desplegando `java-basic-api` en el cluster local de docker-desktop (ambientes `dev`, `qa` y `prod` como namespaces).
 
 | Página | Para qué |
 |---|---|
-| [Contexto y seguridad](contexto.md) | Fijar el cluster antes de tocar nada |
-| [Desplegar](desplegar.md) | Ambientes, `apply`, configuración, reinicios y borrado |
-| [Inspeccionar](inspeccionar.md) | Pods, logs, describe, exec |
-| [Red y túneles](red.md) | `port-forward`, túneles abiertos y demo de balanceo |
-| [Probes y recursos](probes-recursos.md) | Startup, readiness, liveness, requests y limits |
-| [Errores frecuentes](errores.md) | Estados de pod y dónde mirar |
+| [Contexto y seguridad](contexto.mdx) | Fijar el cluster antes de tocar nada |
+| [Desplegar](desplegar.mdx) | Ambientes, `apply`, configuración, reinicios y borrado |
+| [Inspeccionar](inspeccionar.mdx) | Pods, logs, describe, exec |
+| [Red y túneles](red.mdx) | `port-forward`, túneles abiertos y demo de balanceo |
+| [Probes y recursos](probes-recursos.mdx) | Startup, readiness, liveness, requests y limits |
+| [Errores frecuentes](errores.mdx) | Estados de pod y dónde mirar |
 
 ## Conceptos mínimos
 
@@ -63,16 +65,10 @@ Los más usados, agrupados por categoría (no es la lista completa).
 | | PodDisruptionBudget (PDB) | Mínimo de pods que deben seguir disponibles durante mantenimientos. |
 | **Extensión** | CustomResourceDefinition (CRD) | Define tipos de objeto nuevos (los usan operadores como cert-manager o Prometheus). |
 
-### Listar los tipos de objeto de tu cluster
+### Listar los tipos de objeto de tu cluster {/* #kubectl-api-resources */}
 
-Varían según lo que tengas instalado.
+<CommandView id="kubectl-api-resources" />
 
-```bash
-kubectl api-resources
-```
+### Ver la documentación de cualquier campo {/* #kubectl-explain */}
 
-### Ver la documentación de cualquier campo
-
-```bash
-kubectl explain deployment.spec
-```
+<CommandView id="kubectl-explain" />

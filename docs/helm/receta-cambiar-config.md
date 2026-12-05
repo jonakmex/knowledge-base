@@ -46,7 +46,7 @@ kubectl --context docker-desktop rollout status deploy/java-basic-api -n dev
 
 ### 5. Comprobar el resultado
 
-Con el túnel a dev abierto (ver [Red y túneles](../kubernetes/red.md)), la respuesta debe mostrar el valor nuevo.
+Con el túnel a dev abierto (ver [Red y túneles](../kubernetes/red.mdx)), la respuesta debe mostrar el valor nuevo.
 
 ```bash
 curl -s localhost:9081/hello

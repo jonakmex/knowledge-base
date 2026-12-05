@@ -1,0 +1,30 @@
+---
+title: Mapa de proceso
+description: Flujos de Kubernetes para desplegar, cambiar configuración, diagnosticar, acceder y borrar un ambiente
+tags: [kubernetes, mapa, proceso, flujo]
+---
+
+import ProcessMap from '@site/src/components/ProcessMap';
+import {kubernetesFlows} from '@site/src/data/flows/kubernetes';
+
+Los flujos más comunes con `kubectl`. Haz clic en un paso para ver el comando y su desglose.
+
+## Desplegar un ambiente y verificarlo
+
+<ProcessMap flow={kubernetesFlows['k8s-desplegar']} />
+
+## Cambiar la configuración de una app en marcha
+
+<ProcessMap flow={kubernetesFlows['k8s-config']} />
+
+## Diagnosticar un pod que falla
+
+<ProcessMap flow={kubernetesFlows['k8s-diagnosticar']} />
+
+## Acceder a un ambiente y cerrar el túnel
+
+<ProcessMap flow={kubernetesFlows['k8s-tuneles']} />
+
+## Borrar y recrear un ambiente
+
+<ProcessMap flow={kubernetesFlows['k8s-borrar']} />

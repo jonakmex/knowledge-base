@@ -14,6 +14,7 @@ const sidebars: SidebarsConfig = {
       label: 'Kubernetes',
       link: {type: 'doc', id: 'kubernetes/index'},
       items: [
+        'kubernetes/mapa',
         'kubernetes/contexto',
         'kubernetes/desplegar',
         'kubernetes/inspeccionar',

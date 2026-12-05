@@ -4,16 +4,16 @@ import {getCommand} from '@site/src/data/commands';
 import {inline} from '../inline';
 import styles from './styles.module.css';
 
-type Props = {id: string; showTitle?: boolean};
+type Props = {id: string; showTitle?: boolean; hideDescription?: boolean};
 
 /** Descripción, bloque copiable y, justo debajo, el desglose pieza por pieza. */
-export default function CommandView({id, showTitle = false}: Props): React.JSX.Element {
+export default function CommandView({id, showTitle = false, hideDescription = false}: Props): React.JSX.Element {
   const cmd = getCommand(id);
   const hasVariable = cmd.parts.some((p) => p.variable);
   return (
     <div className={styles.view}>
       {showTitle && <h4 className={styles.title}>{cmd.title}</h4>}
-      <p>{inline(cmd.description)}</p>
+      {!hideDescription && <p>{inline(cmd.description)}</p>}
       <CodeBlock language={cmd.language ?? 'bash'}>{cmd.command}</CodeBlock>
       <div className={styles.anatomy}>
         <div className={styles.anatomyTitle}>Desglose del comando</div>

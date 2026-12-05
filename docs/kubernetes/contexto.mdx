@@ -1,0 +1,21 @@
+---
+title: Contexto y seguridad
+description: Fijar el contexto de kubectl para no tocar el cluster equivocado
+tags: [kubernetes, kubectl, contexto, seguridad]
+---
+
+import CommandView from '@site/src/components/CommandView';
+
+`kubectl` apunta al contexto activo, y puede ser un cluster real. Todos los comandos de este sitio llevan `--context docker-desktop` por esa razón.
+
+### Listar contextos disponibles {/* #kubectl-config-get-contexts */}
+
+<CommandView id="kubectl-config-get-contexts" />
+
+### Definir un alias con el contexto fijo {/* #shell-alias-k */}
+
+<CommandView id="shell-alias-k" />
+
+### Cambiar el contexto activo {/* #kubectl-use-context */}
+
+<CommandView id="kubectl-use-context" />

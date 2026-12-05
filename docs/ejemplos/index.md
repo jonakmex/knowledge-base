@@ -11,4 +11,4 @@ Archivos completos y reales de `java-basic-api`, desplegada de dos formas equiva
 | [Ejemplo con Helm](helm-chart.md) | `Chart.yaml`, `values.yaml`, values por ambiente y plantillas |
 | [kubectl vs Helm, lado a lado](comparacion.mdx) | Los mismos objetos en pestañas, para comparar |
 
-Los comandos de cada enfoque están en [Kubernetes](../kubernetes/index.md) y [Helm](../helm/index.md).
+Los comandos de cada enfoque están en [Kubernetes](../kubernetes/index.mdx) y [Helm](../helm/index.md).

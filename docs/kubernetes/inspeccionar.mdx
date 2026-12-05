@@ -1,0 +1,51 @@
+---
+title: Inspeccionar
+description: Ver pods, logs, eventos y entrar a un pod
+tags: [kubernetes, get, describe, logs, exec]
+---
+
+import CommandView from '@site/src/components/CommandView';
+
+### Ver los pods de un ambiente {/* #kubectl-get-pods */}
+
+<CommandView id="kubectl-get-pods" />
+
+### Ver todo lo que hay en un namespace {/* #kubectl-get-all */}
+
+<CommandView id="kubectl-get-all" />
+
+### Ver los pods de la app en todos los ambientes {/* #kubectl-get-pods-all */}
+
+<CommandView id="kubectl-get-pods-all" />
+
+### Ver pods con su IP y nodo {/* #kubectl-get-pods-wide */}
+
+<CommandView id="kubectl-get-pods-wide" />
+
+### Detalle y eventos de un pod {/* #kubectl-describe-pod */}
+
+<CommandView id="kubectl-describe-pod" />
+
+### Ver logs en vivo de un Deployment {/* #kubectl-logs-follow */}
+
+<CommandView id="kubectl-logs-follow" />
+
+### Ver logs del contenedor anterior (tras un crash) {/* #kubectl-logs-previous */}
+
+<CommandView id="kubectl-logs-previous" />
+
+### Ver logs de todas las réplicas con el nombre del pod {/* #kubectl-logs-selector */}
+
+<CommandView id="kubectl-logs-selector" />
+
+### Entrar a un pod {/* #kubectl-exec-sh */}
+
+<CommandView id="kubectl-exec-sh" />
+
+### Ver las variables de entorno de un pod {/* #kubectl-exec-env */}
+
+<CommandView id="kubectl-exec-env" />
+
+### Ver a qué pods apunta un Service {/* #kubectl-get-endpointslices */}
+
+<CommandView id="kubectl-get-endpointslices" />

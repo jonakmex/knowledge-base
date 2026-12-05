@@ -1,0 +1,100 @@
+---
+title: Desplegar
+description: Crear ambientes, aplicar manifiestos, configuración, reinicios y borrado
+tags: [kubernetes, apply, namespace, configmap, rollout, deploy]
+---
+
+import CommandView from '@site/src/components/CommandView';
+
+:::info java-basic-api ya se despliega con Helm
+Esta página cubre el modelo con `kubectl apply` (útil para manifiestos sueltos y para entender qué genera Helm). Para el despliegue del proyecto ver [Helm → Ambientes](../helm/ambientes.md) y [Helm → Ciclo de vida](../helm/ciclo-de-vida.md).
+:::
+
+## Patrón con kubectl: manifiestos compartidos y config por ambiente
+
+- Los manifiestos que no cambian (Deployment, Service) **no llevan namespace**: se elige al aplicar con `-n`.
+- Lo que cambia por ambiente (Namespace + ConfigMap) vive en un archivo por ambiente.
+- El orden importa: primero el ambiente, luego la app.
+
+### Crear un ambiente (namespace + ConfigMap) {/* #kubectl-apply-env */}
+
+<CommandView id="kubectl-apply-env" />
+
+### Desplegar la app en un ambiente {/* #kubectl-apply-app */}
+
+<CommandView id="kubectl-apply-app" />
+
+### Esperar a que el despliegue esté listo {/* #kubectl-rollout-status */}
+
+<CommandView id="kubectl-rollout-status" />
+
+### Validar un manifiesto sin aplicarlo {/* #kubectl-apply-dry-run */}
+
+<CommandView id="kubectl-apply-dry-run" />
+
+### Ver qué cambiaría un apply {/* #kubectl-diff */}
+
+<CommandView id="kubectl-diff" />
+
+## Configuración
+
+### Inyectar todas las claves de un ConfigMap como variables de entorno
+
+```yaml
+envFrom:
+  - configMapRef:
+      name: mi-config
+```
+
+### Inyectar una sola clave con otro nombre de variable
+
+```yaml
+env:
+  - name: APP_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: mi-config
+        key: APP_HOST
+```
+
+:::info Precedencia
+Lo que define Kubernetes en el contenedor **sobreescribe** el `ENV` de la imagen.
+:::
+
+### Reiniciar para que el pod lea un ConfigMap modificado {/* #kubectl-rollout-restart */}
+
+<CommandView id="kubectl-rollout-restart" />
+
+### Escalar réplicas {/* #kubectl-scale */}
+
+<CommandView id="kubectl-scale" />
+
+### Definir o quitar una variable de entorno en caliente {/* #kubectl-set-env */}
+
+Reinicia los pods. Con un `-` al final de la clave se elimina.
+
+<CommandView id="kubectl-set-env" hideDescription />
+
+<a id="kubectl-unset-env"></a>
+
+<CommandView id="kubectl-unset-env" hideDescription />
+
+## Borrar y recrear
+
+### Borrar un ambiente completo {/* #kubectl-delete-namespace */}
+
+<CommandView id="kubectl-delete-namespace" />
+
+### Borrar los tres ambientes {/* #kubectl-delete-namespaces */}
+
+<CommandView id="kubectl-delete-namespaces" />
+
+### Comprobar que el namespace ya no existe {/* #kubectl-get-namespace */}
+
+<CommandView id="kubectl-get-namespace" />
+
+## Imagen local en docker-desktop
+
+El nodo tiene su **propio** almacén de imágenes y no ve las de `docker build`. Cómo copiarla está en [Docker → Imágenes](../docker/imagenes.mdx).
+
+Con una imagen local el Deployment necesita `imagePullPolicy: IfNotPresent` (o `Never`) y un tag fijo: con `:latest` Kubernetes intenta descargarla siempre.

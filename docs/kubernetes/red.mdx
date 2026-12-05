@@ -1,0 +1,79 @@
+---
+title: Red y túneles
+description: port-forward, gestión de túneles abiertos y demo de balanceo entre réplicas
+tags: [kubernetes, port-forward, service, tunel, balanceo]
+---
+
+import CommandView from '@site/src/components/CommandView';
+
+Los Services son internos al cluster. Desde tu máquina solo se llegan con un túnel `port-forward`, que hay que dejar corriendo en su propia terminal.
+
+| Ambiente | Puerto local |
+|---|---|
+| dev | 9081 |
+| qa | 9082 |
+| prod | 9083 |
+
+### Abrir un túnel a un Service {/* #kubectl-port-forward */}
+
+<CommandView id="kubectl-port-forward" />
+
+### Ver qué túneles están abiertos {/* #pgrep-port-forward */}
+
+<CommandView id="pgrep-port-forward" />
+
+### Ver qué puertos de túnel están ocupados {/* #lsof-tunnel-ports */}
+
+<CommandView id="lsof-tunnel-ports" />
+
+### Cerrar el túnel de un puerto {/* #kill-tunnel */}
+
+<CommandView id="kill-tunnel" />
+
+### Cerrar todos los túneles {/* #pkill-port-forward */}
+
+<CommandView id="pkill-port-forward" />
+
+## Demo: el Service balancea, port-forward no
+
+El **Service** reparte las conexiones entre pods. `port-forward` elige **un solo pod** al abrir el túnel.
+
+### 1. Subir a 2 réplicas {/* #kubectl-scale */}
+
+<CommandView id="kubectl-scale" hideDescription />
+
+### 2. Activar el access log para ver qué pod recibe cada request {/* #kubectl-set-env */}
+
+La app no registra peticiones por defecto. Esto reinicia los pods.
+
+<CommandView id="kubectl-set-env" hideDescription />
+
+<CommandView id="kubectl-rollout-status" hideDescription />
+
+### 3. Lanzar requests contra el Service desde dentro del cluster {/* #kubectl-run-curl-test */}
+
+Pod temporal con curl contra el DNS del Service; `--rm` lo borra al terminar.
+
+<CommandView id="kubectl-run-curl-test" hideDescription />
+
+### 4. Contar cuántos requests atendió cada pod {/* #kubectl-logs-count */}
+
+Con el Service debe haber reparto entre los dos pods.
+
+<CommandView id="kubectl-logs-count" hideDescription />
+
+### 5. Repetir con port-forward {/* #curl-loop-tunnel */}
+
+Abre el túnel (ver arriba) y lanza 8 requests desde otra terminal.
+
+<CommandView id="curl-loop-tunnel" hideDescription />
+
+Corre el conteo del paso 4 justo después, para que `--since=1m` no incluya los del paso 3: los 8 nuevos caen en un único pod.
+
+### 6. Limpiar {/* #kubectl-unset-env */}
+
+<CommandView id="kubectl-unset-env" hideDescription />
+
+<a id="kubectl-scale-one"></a>
+
+<CommandView id="kubectl-scale-one" hideDescription />

@@ -1,7 +1,8 @@
 import type {Cmd} from '../types';
 import {dockerCommands} from './docker';
+import {kubernetesCommands} from './kubernetes';
 
-const all: Cmd[] = [...dockerCommands];
+const all: Cmd[] = [...dockerCommands, ...kubernetesCommands];
 
 export const commands: Record<string, Cmd> = Object.fromEntries(all.map((c) => [c.id, c]));
 
